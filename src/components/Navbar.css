@@ -1,0 +1,119 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 4rem; /* 64px */
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  z-index: 100;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+.navbar-container {
+  height: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  letter-spacing: -0.05em;
+}
+
+.nav-menu {
+  display: none;
+  gap: 2rem;
+  align-items: center;
+}
+
+.nav-link {
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  position: relative;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--color-primary);
+}
+
+.nav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-primary);
+  border-radius: 2px;
+}
+
+.theme-toggle {
+  background: transparent;
+  color: var(--color-text);
+  padding: 0.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+}
+
+.theme-toggle:hover {
+  background-color: var(--color-card-bg);
+  border-color: var(--color-primary);
+}
+
+.mobile-controls {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.menu-toggle {
+  background: transparent;
+  color: var(--color-text);
+  padding: 0.25rem;
+  display: flex; /* Ensure it's visible on mobile */
+}
+
+/* Tablet and Desktop */
+@media (min-width: 768px) {
+  .nav-menu {
+    display: flex;
+  }
+  .mobile-controls {
+    display: none;
+  }
+}
+
+.mobile-menu {
+  position: absolute;
+  top: 4rem;
+  left: 0;
+  width: 100%;
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  padding: 1rem 0;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-lg);
+}
+
+.nav-link-mobile {
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  color: var(--color-text);
+  font-weight: 500;
+  text-align: center;
+}
+
+.nav-link-mobile:hover,
+.nav-link-mobile.active {
+  background-color: var(--color-card-bg);
+  color: var(--color-primary);
+}
